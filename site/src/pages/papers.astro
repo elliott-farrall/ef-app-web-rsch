@@ -1,0 +1,70 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { publications } from "@/data/cv";
+import type { Publication } from "@/types/cv";
+import { highlightAuthor, renderLatex } from "@/lib/utils";
+import { template } from "@/settings";
+
+const ALL_PAPERS = publications as Publication[]; // This will be replaced with dynamic data later
+---
+
+<Layout title="Papers">
+  <div class="prose max-w-none">
+    <h1 class="mb-8 text-3xl font-bold">Publications</h1>
+
+    <div class="space-y-8">
+      {
+        ALL_PAPERS.map((paper) => (
+          <div class="card bg-base-200">
+            <div class="card-body">
+              <h2 class="card-title text-xl">
+                <a href={template.base + paper.link} class="hover:text-accent">
+                  {paper.title}
+                </a>
+              </h2>
+              <p class="mb-2 text-base">
+                <span class="font-medium">Authors:</span>{" "}
+                <span set:html={highlightAuthor(paper.authors)} />
+              </p>
+              <p class="mb-3 text-sm">
+                <span class="italic">{paper.journal}</span> • {paper.time}
+              </p>
+              {paper.abstract &&
+                (Array.isArray(paper.abstract) ? (
+                  paper.abstract.map((para) => (
+                    <p
+                      class="mb-3 text-sm text-base-content/80"
+                      set:html={renderLatex(para)}
+                    />
+                  ))
+                ) : paper.abstract.toString().includes("\n\n") ? (
+                  paper.abstract
+                    .toString()
+                    .split(/\n\n+/)
+                    .map((para) => (
+                      <p
+                        class="mb-3 text-sm text-base-content/80"
+                        set:html={renderLatex(para)}
+                      />
+                    ))
+                ) : (
+                  <p
+                    class="mb-3 text-sm text-base-content/80"
+                    set:html={renderLatex(paper.abstract.toString())}
+                  />
+                ))}
+              <div class="card-actions mt-4 justify-end">
+                <a
+                  href={paper.link}
+                  class="btn btn-secondary btn-sm text-secondary-content"
+                >
+                  Read Paper
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Layout>

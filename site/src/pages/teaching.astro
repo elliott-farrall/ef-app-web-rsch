@@ -1,0 +1,62 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import List from "@/components/ui/List.astro";
+---
+
+<Layout title="Teaching | Dr. Elliott Farrall">
+  <div class="prose max-w-none">
+    <h1 class="mb-8 text-3xl font-bold">Teaching Statement</h1>
+
+    <div class="mb-12">
+      <p class="mb-6 text-lg">
+        I am a compassionate educator with a focus on student-led learning. I am
+        particularly passionate about encouraging students to develop deeper
+        understanding and facilitating independent problem solving skills.
+      </p>
+    </div>
+
+    <List
+      listTitle="Classes Taught"
+      listItems={[
+        {
+          title: "Mathematics II (Engineering)",
+          description:
+            "Lead tutorials for this second semester module from 2024 to 2025.",
+        },
+        {
+          title: "Bayesian Inference for Data Sciences",
+          description:
+            "Acted as a lab assistant for this second semester module, from 2024 to 2025.",
+        },
+        {
+          title: "Engineering Mathematics",
+          description:
+            "Lead tutorials for this first semester module from 2024 to 2025.",
+        },
+        {
+          title: "Mathematical Programming & Professional Skills",
+          description:
+            "Acted as a lab assistant for this second semester module for three years, from 2022 to 2025.",
+        },
+        {
+          title: "Real Analysis II",
+          description:
+            "Lead tutorials for this first semester module for four years, from 2021 to 2025.",
+        },
+      ]}
+    />
+
+    <div class="mb-12">
+      <p class="mb-6 text-lg">
+        I have also engaged with a number of outreach events, including:
+        <ul>
+          <li>Summer School Activities (06/2025)</li>
+          <li>Sixth Form Activity Days (03/2023)</li>
+          <li>Applicant Days (02/2023)</li>
+          <li>Taster days (02/2023)</li>
+          <li>Open days (2022-2025)</li>
+        </ul>
+      </p>
+    </div>
+  </div>
+</Layout>
