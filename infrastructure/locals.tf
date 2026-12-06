@@ -13,7 +13,6 @@ locals {
     domain     = local.config.site.domain
     hostname   = local.config.site.hostname
     repo       = "${local.config.site.github.owner}/${local.config.site.github.repo}"
-    deployment = "${local.config.site.github.owner}/${local.config.site.github.repo}"
   }
 }
 
@@ -24,6 +23,5 @@ locals {
     account_id            = "sa-${local.config.site.deploy.account}"
     attribute_condition   = "assertion.repository == \"${local.site.repo}\""
     attribute_template    = "principalSet://iam.googleapis.com/projects/${data.google_project.this.number}/locations/global/workloadIdentityPools/%s/attribute.repository/${local.site.repo}"
-    workload_provider_key = google_iam_workload_identity_pool_provider.github.name
   }
 }
