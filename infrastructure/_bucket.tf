@@ -1,6 +1,6 @@
 resource "google_storage_bucket" "this" {
-  name                        = local.bucket_name
-  location                    = upper(local.config.site.region)
+  name                        = local.site.bucket
+  location                    = local.site.region
   uniform_bucket_level_access = true
 
   website {
