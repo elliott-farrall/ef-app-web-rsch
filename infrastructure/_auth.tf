@@ -1,7 +1,3 @@
-data "google_project" "this" {
-  project_id = local.site.name
-}
-
 resource "google_project_service" "iam" {
   service            = "iam.googleapis.com"
   disable_on_destroy = false
