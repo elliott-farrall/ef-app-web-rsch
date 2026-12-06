@@ -1,0 +1,81 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { profile } from "@/settings";
+import BetterIcon from "@/components/ui/BetterIcon.astro";
+import List from "@/components/ui/List.astro";
+import { RESEARCH_ICONS } from "@/data/researchIcons";
+
+const { research_areas } = profile;
+---
+
+<Layout title="Research | Dr. Elliott Farrall">
+  <div class="prose max-w-none">
+    <h1 class="mb-8 text-3xl font-bold">Research Statement</h1>
+
+    <div class="mb-12">
+      <p class="mb-6 text-lg">
+        My research focuses on mean Hadamard inequalities and constrained
+        variational problems motivated by topics in nonlinear elasticity.
+      </p>
+    </div>
+
+    <h2 class="mb-6 text-2xl font-bold">Research Areas</h2>
+    <div class="mb-12 grid gap-8">
+      {
+        research_areas.map((area) => (
+          <div class="flex items-center gap-6">
+            <BetterIcon>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="2"
+                class="size-6 stroke-accent"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d={
+                    RESEARCH_ICONS[area.field as keyof typeof RESEARCH_ICONS]
+                      ?.path || RESEARCH_ICONS["mathematics"].path
+                  }
+                />
+              </svg>
+            </BetterIcon>
+            <div>
+              <h3 class="mb-2 text-xl font-semibold">{area.title}</h3>
+              <p class="text-base">{area.description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <List
+      listTitle="Current Projects"
+      listItems={[
+        {
+          title:
+            "Conditions for the Non-Negativity of Excess Functionals in Constrained Variational Problems",
+          description:
+            "Construction of explciit examples of mean Hadamard inequalities and minimisers of the Dirichlet energy in a Jacobian constrained class.",
+        },
+        {
+          title:
+            "A Lower Bound for the Dirichlet Energy in a Class of Jacobian Constrained Maps",
+          description:
+            "Establishing lower bounds for the Dirichlet energy functional subject to a Jacobian contraint and Dirichlet boundary conditions.",
+        },
+      ]}
+    />
+
+    <h2 class="mb-6 text-2xl font-bold">Research Impact</h2>
+    <p class="mb-6 text-lg">
+      My research has developed new techiques for constructing explicit
+      minimisers for functionals of a polyconvex integrand and Jacobian
+      constrained variational problems. In doing so, I have been able to make
+      progress on an open problem in elasticity and construct novel bounds for
+      several inequalities in functional and harmonic analysis.
+    </p>
+  </div>
+</Layout>

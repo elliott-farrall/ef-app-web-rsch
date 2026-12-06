@@ -1,0 +1,8 @@
+---
+# yaml-language-server: $schema=../.schemas/site.yaml
+site:
+  app: web-rsch
+  description: Static website for academic research
+  region: europe-west2
+  domain: elliott-farrall.phd
+  hostname: research.elliott-farrall.phd

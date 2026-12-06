@@ -1,0 +1,31 @@
+name: build
+on:
+  pull_request:
+    paths: ["site/**"]
+  push:
+    branches: [main]
+    paths: ["site/**"]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: site
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+      - run: npx astro build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site/dist/
