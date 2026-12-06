@@ -1,0 +1,67 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { presentations } from "@/data/cv";
+import type { Presentation } from "@/types/cv";
+import { template } from "@/settings";
+import { renderLatex } from "@/lib/utils";
+
+const ALL_TALKS = presentations as Presentation[]; // This will be replaced with dynamic data later
+---
+
+<Layout title="Talks">
+  <div class="prose max-w-none">
+    <h1 class="mb-8 text-3xl font-bold">Presentations</h1>
+
+    <div class="space-y-8">
+      {
+        ALL_TALKS.map((talk) => (
+          <div class="card bg-base-200">
+            <div class="card-body">
+              <h2 class="card-title text-xl">
+                <a href={template.base + talk.link} class="hover:text-accent">
+                  {talk.title}
+                </a>
+              </h2>
+              <p class="mb-2 text-base">{talk.location}</p>
+              <p class="mb-3 text-sm">
+                <span class="italic">{talk.event}</span> • {talk.time}
+              </p>
+              {talk.abstract &&
+                (Array.isArray(talk.abstract) ? (
+                  talk.abstract.map((para) => (
+                    <p
+                      class="mb-3 text-sm text-base-content/80"
+                      set:html={renderLatex(para)}
+                    />
+                  ))
+                ) : talk.abstract.toString().includes("\n\n") ? (
+                  talk.abstract
+                    .toString()
+                    .split(/\n\n+/)
+                    .map((para) => (
+                      <p
+                        class="mb-3 text-sm text-base-content/80"
+                        set:html={renderLatex(para)}
+                      />
+                    ))
+                ) : (
+                  <p
+                    class="mb-3 text-sm text-base-content/80"
+                    set:html={renderLatex(talk.abstract.toString())}
+                  />
+                ))}
+              <div class="card-actions mt-4 justify-end">
+                <a
+                  href={talk.link}
+                  class="btn btn-secondary btn-sm text-secondary-content"
+                >
+                  View Slides
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</Layout>
