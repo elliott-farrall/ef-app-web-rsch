@@ -20,7 +20,7 @@ locals {
   deploy = {
     pool                = local.site.name
     provider            = "github"
-    account_id          = "sa-${local.config.deploy.account}"
+    account_id          = "sa-${replace(local.github.repo, "/[._]/", "-")}"
     repo                = "${local.github.owner}/${local.github.repo}"
     ref                 = "refs/heads/main"
     attribute_condition = "assertion.repository == \"${local.github.owner}/${local.github.repo}\" && assertion.ref == \"refs/heads/main\""
