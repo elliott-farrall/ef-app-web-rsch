@@ -15,10 +15,10 @@ resource "google_service_account" "deploy" {
   depends_on = [google_project_service.iam]
 }
 
-resource "google_project_iam_member" "deploy" {
-  project = local.site.name
-  role    = "roles/storage.objectAdmin"
-  member  = "serviceAccount:${google_service_account.deploy.email}"
+resource "google_storage_bucket_iam_member" "deploy" {
+  bucket = google_storage_bucket.this.name
+  role   = "roles/storage.objectAdmin"
+  member = "serviceAccount:${google_service_account.deploy.email}"
 }
 
 resource "google_iam_workload_identity_pool" "github" {
