@@ -1,0 +1,32 @@
+name: site-deploy
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci
+        working-directory: site
+      - run: npx astro build
+        working-directory: site
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: ef-dev-web-rsch
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - run: gcloud storage rsync --recursive --delete-unmatched-destination-objects --cache-control "public,max-age=3600" site/dist "gs://ef-dev-web-rsch-site"
