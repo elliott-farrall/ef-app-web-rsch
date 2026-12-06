@@ -18,11 +18,12 @@ locals {
   }
 
   deploy = {
-    pool                = local.config.deploy.pool
-    provider            = local.config.deploy.provider
+    pool                = local.site.name
+    provider            = "github"
     account_id          = "sa-${local.config.deploy.account}"
     repo                = "${local.github.owner}/${local.github.repo}"
-    attribute_condition = "assertion.repository == \"${local.github.owner}/${local.github.repo}\""
+    ref                 = "refs/heads/main"
+    attribute_condition = "assertion.repository == \"${local.github.owner}/${local.github.repo}\" && assertion.ref == \"refs/heads/main\""
     attribute_template  = "principalSet://iam.googleapis.com/projects/${data.google_project.this.number}/locations/global/workloadIdentityPools/%s/attribute.repository/${local.github.owner}/${local.github.repo}"
   }
 }

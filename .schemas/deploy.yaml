@@ -6,6 +6,4 @@ properties:
   deploy:
     type: object
     properties:
-      pool: { type: string }
-      provider: { type: string }
       account: { type: string }
