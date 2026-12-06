@@ -1,3 +1,3 @@
 data "google_project" "this" {
-  project_id = local.site_name
+  project_id = var.project_id
 }

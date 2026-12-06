@@ -1,27 +1,29 @@
 resource "google_service_account" "deploy" {
-  account_id   = local.deploy.account_id
+  account_id   = var.account_id
   display_name = "GitHub Actions site deploy"
+
+  depends_on = [google_project_service.iam]
 }
 
 resource "google_project_iam_member" "deploy" {
-  project = local.site_name
+  project = var.project_id
   role    = "roles/storage.objectAdmin"
   member  = "serviceAccount:${google_service_account.deploy.email}"
-
-  depends_on = [google_project_service.this]
 }
 
 resource "google_iam_workload_identity_pool" "github" {
-  workload_identity_pool_id = local.deploy.pool
+  workload_identity_pool_id = var.pool_id
   display_name              = "GitHub Actions"
+
+  depends_on = [google_project_service.iam]
 }
 
 resource "google_iam_workload_identity_pool_provider" "github" {
   workload_identity_pool_id          = google_iam_workload_identity_pool.github.workload_identity_pool_id
-  workload_identity_pool_provider_id = local.deploy.provider
+  workload_identity_pool_provider_id = var.provider_id
   display_name                       = "GitHub Actions OIDC"
 
-  attribute_condition = local.deploy.attribute_condition
+  attribute_condition = "assertion.repository == \"${var.repo}\""
 
   attribute_mapping = {
     "google.subject"       = "assertion.sub"
@@ -37,5 +39,5 @@ resource "google_iam_workload_identity_pool_provider" "github" {
 resource "google_service_account_iam_member" "deploy" {
   service_account_id = google_service_account.deploy.name
   role               = "roles/iam.workloadIdentityUser"
-  member             = format(local.deploy.attribute_template, google_iam_workload_identity_pool.github.workload_identity_pool_id)
+  member             = "principalSet://iam.googleapis.com/projects/${data.google_project.this.number}/locations/global/workloadIdentityPools/${google_iam_workload_identity_pool.github.workload_identity_pool_id}/attribute.repository/${var.repo}"
 }
