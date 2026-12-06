@@ -6,10 +6,3 @@ site:
   region: europe-west2
   domain: elliott-farrall.phd
   hostname: research.elliott-farrall.phd
-  github:
-    owner: elliott-farrall
-    repo: ef-app-web-rsch
-  deploy:
-    pool: github-pool
-    provider: github-provider
-    account: web-deploy

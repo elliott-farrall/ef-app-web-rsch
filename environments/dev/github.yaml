@@ -1,0 +1,5 @@
+---
+# yaml-language-server: $schema=../.schemas/github.yaml
+github:
+  owner: elliott-farrall
+  repo: ef-app-web-rsch

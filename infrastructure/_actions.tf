@@ -4,7 +4,7 @@ resource "github_actions_variable" "deploy" {
     GCP_WIF_PROVIDER = google_iam_workload_identity_pool_provider.github.name
   }
 
-  repository = local.site.repo
+  repository = local.github.repo
   name       = each.key
   value      = each.value
 }

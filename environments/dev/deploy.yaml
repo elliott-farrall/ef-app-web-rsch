@@ -1,0 +1,6 @@
+---
+# yaml-language-server: $schema=../.schemas/deploy.yaml
+deploy:
+  pool: github-pool
+  provider: github-provider
+  account: web-deploy

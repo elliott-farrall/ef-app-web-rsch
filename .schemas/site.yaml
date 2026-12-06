@@ -11,14 +11,3 @@ properties:
       region: { type: string }
       domain: { type: string }
       hostname: { type: string }
-      github:
-        type: object
-        properties:
-          owner: { type: string }
-          repo: { type: string }
-      deploy:
-        type: object
-        properties:
-          pool: { type: string }
-          provider: { type: string }
-          account: { type: string }

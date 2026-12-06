@@ -3,5 +3,5 @@ provider "google" {
 }
 
 provider "github" {
-  owner = local.config.site.github.owner
+  owner = local.github.owner
 }
