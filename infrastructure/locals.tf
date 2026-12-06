@@ -1,5 +1,9 @@
 locals {
-  site_name   = "ef-dev-web-rsch"
-  github_repo = "elliott-farrall/ef-app-web-rsch"
+  config = merge([
+    for f in sort(fileset("${path.root}/../environments/${var.environment}", "*.yaml")) :
+    yamldecode(file("${path.root}/../environments/${var.environment}/${f}"))
+  ]...)
+
+  site_name   = "ef-${var.environment}-${local.config.site.app}"
   bucket_name = "${local.site_name}-site"
 }
