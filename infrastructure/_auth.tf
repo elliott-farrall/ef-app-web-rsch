@@ -59,6 +59,6 @@ resource "github_actions_variable" "deploy" {
   }
 
   repository = local.github.repo
-  name       = each.key
+  variable_name = each.key
   value      = each.value
 }
